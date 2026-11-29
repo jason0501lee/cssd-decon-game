@@ -11,7 +11,8 @@
 6. **UI 用程式建立**（不手寫複雜的 .tscn），場景檔只放根節點＋腳本。
 7. **醫療／供應中心的規則以使用者說的為準**，不確定就問，不要自己發明。
 8. 素材替換時保持檔名、尺寸、排列（見 `assets/sprites/atlas_index.txt`）。
-9. **比例（使用者指定）**：地圖人物與物件 2.5～3 頭身（人物 16×32、物件 16×32 底部對齊格子，依 y 排前後）；對話立繪 6～7.5 頭身（72×208）。
+9. **美術規格（使用者指定）**：地圖人物 16×32（掌機 RPG 地圖小人風格），物件 16×48 底部對齊格子、依 y 排前後，高度以「人≈30px≈160cm」換算；對話立繪 88×240、約 7.5 頭身動畫風。人物用 `tools/gen_art_v3.py` 的像素樣板，不要改回幾何圖形。
+10. 只參考風格，不複製任何遊戲的角色或美術。
 
 ## 常用指令
 ```bash
@@ -19,5 +20,5 @@ godot --headless --path . --import                         # 第一次或新增�
 godot --headless --path . res://tests/test_runner.tscn     # 測試
 xvfb-run -a godot --path . --rendering-driver opengl3 res://tests/shots.tscn   # 自動截圖
 python3 tools/build_data.py                                 # 由 Python 正本重建 data/*.json
-python3 tools/gen_sprites.py                                # 重建暫用圖
+python3 tools/gen_sprites.py && python3 tools/gen_art_v3.py   # 重建圖（先地板、再人物與物件）
 ```

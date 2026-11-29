@@ -130,7 +130,7 @@ func _floor_near(c: Vector2i) -> String:
 	return best
 
 
-## 物件層：牆面、門、櫃子、機器…都是 16×32，底部對齊格子，跟人物一起依 y 排前後
+## 物件層：牆面、門、櫃子、機器…都是 16×48，底部對齊格子，跟人物一起依 y 排前後
 func _build_props() -> void:
 	props_tex = load("res://assets/sprites/props.png")
 	things = Node2D.new()
@@ -150,8 +150,8 @@ func _build_props() -> void:
 			var sp := Sprite2D.new()
 			sp.texture = props_tex
 			sp.region_enabled = true
-			sp.region_rect = Rect2(idx * TILE, 0, TILE, TILE * 2)
-			sp.offset = Vector2(0, -TILE)
+			sp.region_rect = Rect2(idx * TILE, 0, TILE, TILE * 3)
+			sp.offset = Vector2(0, -TILE * 1.5)   # 16×48，底部對齊格子
 			sp.position = _cell_pos(Vector2i(x, y))
 			things.add_child(sp)
 

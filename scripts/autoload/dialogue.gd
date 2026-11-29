@@ -18,7 +18,7 @@ var _tween: Tween
 var _choosing := false
 
 var _box: PanelContainer
-var _stand: TextureRect     # 對話立繪（約 7 頭身）
+var _stand: TextureRect     # 對話立繪（88×240，約 7.5 頭身）
 var _name: Label
 var _text: RichTextLabel
 var _arrow: Label
@@ -43,7 +43,7 @@ func _build() -> void:
 	add_child(root)
 
 	_stand = TextureRect.new()
-	_stand.size = Vector2(72, 208)
+	_stand.size = Vector2(88, 240)
 	_stand.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_stand.hide()
 	root.add_child(_stand)
@@ -127,10 +127,10 @@ func say(who: String, text: String, emo: String = "normal") -> void:
 	if pic != "":
 		var at := AtlasTexture.new()
 		at.atlas = load(pic)
-		at.region = Rect2(maxi(0, ["normal", "happy", "serious"].find(emo)) * 72, 0, 72, 208)
+		at.region = Rect2(maxi(0, ["normal", "happy", "serious"].find(emo)) * 88, 0, 88, 240)
 		_stand.texture = at
 		# 自己站右邊，其他人站左邊；立繪下半身被對話框蓋住（視覺小說的擺法）
-		_stand.position = Vector2(400 if who == "me" else 8, 30)
+		_stand.position = Vector2(388 if who == "me" else 4, 22)
 		_stand.show()
 	else:
 		_stand.hide()
