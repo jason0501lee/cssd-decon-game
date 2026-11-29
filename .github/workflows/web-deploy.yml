@@ -1,0 +1,77 @@
+# Godot 網頁版自動發布：每次推到 godot 分支 →
+#   1. 跑自動測試（沒過就停）
+#   2. 匯出網頁版
+#   3. 放到 GitHub Pages 的 /godot/（寫進 main 分支的 godot/ 資料夾，舊版不動）
+#   4. 用 butler 上傳到 itch.io（沿用 repo secret：BUTLER_API_KEY；itch 頁面要先建好）
+name: Godot web → itch.io + Pages
+
+on:
+  push:
+    branches: [godot]
+  workflow_dispatch:   # 也可以在 Actions 頁面手動按「Run workflow」
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: "4.7.2"
+  ITCH_TARGET: jasonchien/cssd-decon-story:html
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Cache Godot
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-web
+
+      - name: Install Godot + web export templates
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot/tpl && cd ~/godot
+          base=https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable
+          curl -fsSL --retry 3 -o g.zip $base/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip
+          unzip -q g.zip && mv Godot_v${GODOT_VERSION}-stable_linux.x86_64 godot && rm g.zip
+          curl -fsSL --retry 3 -o t.tpz $base/Godot_v${GODOT_VERSION}-stable_export_templates.tpz
+          unzip -q -j t.tpz 'templates/web_nothreads_*' 'templates/version.txt' -d tpl && rm t.tpz
+
+      - name: Set up templates
+        run: |
+          T=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p "$T" && cp ~/godot/tpl/* "$T/"
+
+      - name: Import and test
+        run: |
+          ~/godot/godot --headless --path . --import || true
+          ~/godot/godot --headless --path . res://tests/test_runner.tscn
+
+      - name: Export web
+        run: |
+          mkdir -p build/web
+          ~/godot/godot --headless --path . --export-release "Web" build/web/index.html
+          ls -la build/web
+
+      - name: Publish to GitHub Pages /godot/
+        run: |
+          git fetch --depth 1 origin main
+          git worktree add ../pages origin/main
+          rm -rf ../pages/godot && mkdir -p ../pages/godot && cp -r build/web/. ../pages/godot/
+          cd ../pages
+          git add godot
+          if git diff --cached --quiet; then echo "沒有變動"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Godot 網頁版更新（${GITHUB_SHA::7}）"
+          git push origin HEAD:main
+
+      - name: Push to itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          curl -fsSL --retry 3 -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d butler && chmod +x butler/butler
+          ./butler/butler push build/web "$ITCH_TARGET" --userversion "$(date +%Y.%m.%d)-${GITHUB_SHA::7}"

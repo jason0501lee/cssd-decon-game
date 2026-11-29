@@ -36,7 +36,8 @@ func _ready() -> void:
 	var b1 := _btn(v, "開始新遊戲", _new)
 	if Game.has_save():
 		_btn(v, "繼續（第 %d 天）" % _saved_day(), _continue)
-	_btn(v, "離開", func(): get_tree().quit())
+	if not OS.has_feature("web"):          # 網頁版沒有「離開」
+		_btn(v, "離開", func(): get_tree().quit())
 	b1.grab_focus()
 	var hint := Label.new()
 	hint.text = "方向鍵移動　Z／空白鍵 互動　1–6 分類"
