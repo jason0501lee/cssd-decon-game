@@ -1,0 +1,4 @@
+# Godot 自動產生，不用進版控
+.godot/
+*.tmp
+/export/

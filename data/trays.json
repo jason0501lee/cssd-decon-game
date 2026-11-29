@@ -1,0 +1,746 @@
+[
+ {
+  "code": "K020",
+  "name": "羊膜穿刺包",
+  "en": "Amniocentesis Tray",
+  "unit": null,
+  "items": [
+   {
+    "id": "tray_deep",
+    "qty": 1
+   },
+   {
+    "id": "cup_s",
+    "qty": 2
+   },
+   {
+    "id": "bowl_12",
+    "qty": 1
+   },
+   {
+    "id": "sponge_forceps_9",
+    "qty": 1
+   },
+   {
+    "id": "gauze_ball",
+    "qty": 6
+   },
+   {
+    "id": "gauze_3",
+    "qty": 2
+   },
+   {
+    "id": "drape_double",
+    "qty": 1
+   },
+   {
+    "id": "drape_fen",
+    "qty": 1
+   },
+   {
+    "id": "wrap_36",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "code": "K030",
+  "name": "動脈攝影包",
+  "en": "Arteriography Tray",
+  "unit": null,
+  "items": [
+   {
+    "id": "tray_deep",
+    "qty": 1
+   },
+   {
+    "id": "cup_s",
+    "qty": 1
+   },
+   {
+    "id": "bowl_12",
+    "qty": 2
+   },
+   {
+    "id": "fc_plain_55",
+    "qty": 1
+   },
+   {
+    "id": "fc_toothed_55",
+    "qty": 1
+   },
+   {
+    "id": "basin_kidney",
+    "qty": 1
+   },
+   {
+    "id": "drape_fen",
+    "qty": 1
+   },
+   {
+    "id": "wrap_20_white",
+    "qty": 1
+   },
+   {
+    "id": "wrap_36",
+    "qty": 2
+   }
+  ]
+ },
+ {
+  "code": "K040",
+  "name": "心導流A包",
+  "en": "Cardiac Catheterization Tray \"A\"",
+  "unit": null,
+  "items": [
+   {
+    "id": "tray_m",
+    "qty": 1
+   },
+   {
+    "id": "sponge_forceps_9",
+    "qty": 1
+   },
+   {
+    "id": "nh_7",
+    "qty": 1
+   },
+   {
+    "id": "mosq_5_cur",
+    "qty": 1
+   },
+   {
+    "id": "towel_clamp_3",
+    "qty": 8
+   },
+   {
+    "id": "mayo_str_7",
+    "qty": 1
+   },
+   {
+    "id": "fc_plain_55",
+    "qty": 1
+   },
+   {
+    "id": "scalpel_3",
+    "qty": 1
+   },
+   {
+    "id": "bowl_22",
+    "qty": 1
+   },
+   {
+    "id": "bowl_15",
+    "qty": 2
+   },
+   {
+    "id": "bowl_12",
+    "qty": 1
+   },
+   {
+    "id": "cup_iodine_9",
+    "qty": 3
+   },
+   {
+    "id": "gauze_2",
+    "qty": 1
+   },
+   {
+    "id": "drape_double",
+    "qty": 2
+   },
+   {
+    "id": "wrap_46",
+    "qty": 2
+   }
+  ]
+ },
+ {
+  "code": "K050",
+  "name": "中央靜脈測壓盤",
+  "en": "Central Venous Pressure Tray",
+  "unit": null,
+  "items": [
+   {
+    "id": "tray_s",
+    "qty": 1
+   },
+   {
+    "id": "basin_kidney",
+    "qty": 1
+   },
+   {
+    "id": "cup_s",
+    "qty": 2
+   },
+   {
+    "id": "sheet_large",
+    "qty": 1
+   },
+   {
+    "id": "gown_s",
+    "qty": 1
+   },
+   {
+    "id": "wrap_s",
+    "qty": 2
+   }
+  ]
+ },
+ {
+  "code": "K090",
+  "name": "葉克膜置入包",
+  "en": "ECMO Insertion Tray",
+  "unit": null,
+  "items": [
+   {
+    "id": "nh_7_gold",
+    "qty": 2
+   },
+   {
+    "id": "tissue_sc_7_gold",
+    "qty": 1
+   },
+   {
+    "id": "tube_clamp_6",
+    "qty": 4
+   },
+   {
+    "id": "suture_sc_7",
+    "qty": 1
+   },
+   {
+    "id": "dissect_7",
+    "qty": 1
+   },
+   {
+    "id": "vasc_fc_7",
+    "qty": 2
+   },
+   {
+    "id": "mosq_5_cur",
+    "qty": 2
+   },
+   {
+    "id": "malta_l",
+    "qty": 1
+   },
+   {
+    "id": "towel_clamp_5",
+    "qty": 4
+   },
+   {
+    "id": "thyroid_s",
+    "qty": 2
+   },
+   {
+    "id": "suction_ped",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "code": "K110",
+  "name": "腰椎穿刺包",
+  "en": "Lumbar Puncture Tray",
+  "unit": null,
+  "items": [
+   {
+    "id": "tray_s",
+    "qty": 1
+   },
+   {
+    "id": "sponge_forceps_9",
+    "qty": 1
+   },
+   {
+    "id": "cup_s",
+    "qty": 2
+   },
+   {
+    "id": "cotton_ball",
+    "qty": 4
+   },
+   {
+    "id": "drape_double",
+    "qty": 1
+   },
+   {
+    "id": "wrap_36",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "code": "K120",
+  "name": "小手術包",
+  "en": "Minor Operating Tray",
+  "unit": null,
+  "items": [
+   {
+    "id": "tray_m",
+    "qty": 1
+   },
+   {
+    "id": "basin_kidney_s",
+    "qty": 1
+   },
+   {
+    "id": "sponge_forceps_9",
+    "qty": 1
+   },
+   {
+    "id": "cup_s",
+    "qty": 2
+   },
+   {
+    "id": "nh_7",
+    "qty": 1
+   },
+   {
+    "id": "hem_5_str",
+    "qty": 4
+   },
+   {
+    "id": "hem_5_cur",
+    "qty": 6
+   },
+   {
+    "id": "allis_6",
+    "qty": 2
+   },
+   {
+    "id": "mayo_str_65",
+    "qty": 1
+   },
+   {
+    "id": "mayo_cur_65",
+    "qty": 1
+   },
+   {
+    "id": "surg_sc_55",
+    "qty": 1
+   },
+   {
+    "id": "fc_toothed_55",
+    "qty": 1
+   },
+   {
+    "id": "fc_plain_55",
+    "qty": 1
+   },
+   {
+    "id": "z_retr_45",
+    "qty": 2
+   },
+   {
+    "id": "scalpel_3",
+    "qty": 1
+   },
+   {
+    "id": "towel_clamp_3",
+    "qty": 4
+   },
+   {
+    "id": "drape_double",
+    "qty": 5
+   },
+   {
+    "id": "wrap_46",
+    "qty": 2
+   }
+  ]
+ },
+ {
+  "code": "K150",
+  "name": "切開引流及縫合包(手術室專用)",
+  "en": "Incision Drainage & Suture Tray for O.R.",
+  "unit": "手術室",
+  "items": [
+   {
+    "id": "tray_m",
+    "qty": 1
+   },
+   {
+    "id": "adson_p_4",
+    "qty": 1
+   },
+   {
+    "id": "sponge_forceps_9",
+    "qty": 1
+   },
+   {
+    "id": "senn_7",
+    "qty": 2
+   },
+   {
+    "id": "nh_7",
+    "qty": 1
+   },
+   {
+    "id": "scalpel_3",
+    "qty": 1
+   },
+   {
+    "id": "nh_7_gold",
+    "qty": 1
+   },
+   {
+    "id": "basin_kidney_s",
+    "qty": 1
+   },
+   {
+    "id": "allis_6",
+    "qty": 2
+   },
+   {
+    "id": "cup_s",
+    "qty": 2
+   },
+   {
+    "id": "hem_6_cur",
+    "qty": 2
+   },
+   {
+    "id": "hem_5_cur",
+    "qty": 4
+   },
+   {
+    "id": "hem_5_str",
+    "qty": 2
+   },
+   {
+    "id": "towel_clamp_5",
+    "qty": 4
+   },
+   {
+    "id": "surg_sc_55",
+    "qty": 1
+   },
+   {
+    "id": "mayo_cur_65",
+    "qty": 1
+   },
+   {
+    "id": "tissue_sc_7_fine",
+    "qty": 1
+   },
+   {
+    "id": "fc_toothed_55",
+    "qty": 2
+   },
+   {
+    "id": "fc_plain_55",
+    "qty": 2
+   },
+   {
+    "id": "adson_t_4",
+    "qty": 1
+   },
+   {
+    "id": "cotton_ball",
+    "qty": 4
+   },
+   {
+    "id": "drape_fen",
+    "qty": 1
+   },
+   {
+    "id": "drape_double",
+    "qty": 5
+   },
+   {
+    "id": "wrap_46",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "code": "K160",
+  "name": "皮膚消毒包",
+  "en": "Skin Pack",
+  "unit": null,
+  "items": [
+   {
+    "id": "sponge_forceps_9",
+    "qty": 1
+   },
+   {
+    "id": "cup_s",
+    "qty": 2
+   },
+   {
+    "id": "cotton_ball",
+    "qty": 4
+   },
+   {
+    "id": "drape_fen",
+    "qty": 1
+   },
+   {
+    "id": "drape_double",
+    "qty": 1
+   },
+   {
+    "id": "wrap_24",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "code": "K190",
+  "name": "胸管插入包",
+  "en": "Thoracic Intubation Tray",
+  "unit": null,
+  "items": [
+   {
+    "id": "tray_m",
+    "qty": 1
+   },
+   {
+    "id": "cup_s",
+    "qty": 2
+   },
+   {
+    "id": "sponge_forceps_9",
+    "qty": 1
+   },
+   {
+    "id": "basin_kidney_s",
+    "qty": 1
+   },
+   {
+    "id": "hem_9_cur",
+    "qty": 2
+   },
+   {
+    "id": "hem_65_cur",
+    "qty": 2
+   },
+   {
+    "id": "mosq_5_cur",
+    "qty": 6
+   },
+   {
+    "id": "nh_7",
+    "qty": 1
+   },
+   {
+    "id": "thyroid_l",
+    "qty": 1
+   },
+   {
+    "id": "thyroid_s",
+    "qty": 1
+   },
+   {
+    "id": "mayo_cur_65",
+    "qty": 1
+   },
+   {
+    "id": "surg_sc_55",
+    "qty": 1
+   },
+   {
+    "id": "towel_clamp_3",
+    "qty": 4
+   },
+   {
+    "id": "fc_toothed_55",
+    "qty": 1
+   },
+   {
+    "id": "fc_plain_55",
+    "qty": 1
+   },
+   {
+    "id": "scalpel_3",
+    "qty": 1
+   },
+   {
+    "id": "gauze_ball",
+    "qty": 4
+   },
+   {
+    "id": "drape_double",
+    "qty": 5
+   },
+   {
+    "id": "wrap_46",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "code": "K200",
+  "name": "氣管切開包",
+  "en": "Tracheostomy Tray",
+  "unit": null,
+  "items": [
+   {
+    "id": "tray_m",
+    "qty": 1
+   },
+   {
+    "id": "trach_dilator",
+    "qty": 1
+   },
+   {
+    "id": "nh_7",
+    "qty": 1
+   },
+   {
+    "id": "trach_hook",
+    "qty": 1
+   },
+   {
+    "id": "mosq_5_str",
+    "qty": 4
+   },
+   {
+    "id": "basin_kidney",
+    "qty": 1
+   },
+   {
+    "id": "mosq_5_cur",
+    "qty": 4
+   },
+   {
+    "id": "cup_s",
+    "qty": 2
+   },
+   {
+    "id": "mayo_cur_5",
+    "qty": 1
+   },
+   {
+    "id": "trach_tube_6",
+    "qty": 1
+   },
+   {
+    "id": "mayo_cur_65",
+    "qty": 1
+   },
+   {
+    "id": "trach_tube_7",
+    "qty": 1
+   },
+   {
+    "id": "surg_sc_55",
+    "qty": 1
+   },
+   {
+    "id": "fc_toothed_55",
+    "qty": 1
+   },
+   {
+    "id": "fc_plain_55",
+    "qty": 1
+   },
+   {
+    "id": "u_retr_45",
+    "qty": 2
+   },
+   {
+    "id": "towel_clamp_3",
+    "qty": 4
+   },
+   {
+    "id": "scalpel_3",
+    "qty": 1
+   },
+   {
+    "id": "tape_white",
+    "qty": 2
+   },
+   {
+    "id": "cotton_ball",
+    "qty": 4
+   },
+   {
+    "id": "wrap_46",
+    "qty": 1
+   }
+  ]
+ },
+ {
+  "code": "K240",
+  "name": "皮膚科專用切開縫合包",
+  "en": "Derm Excision & Suture Tray",
+  "unit": "皮膚科門診",
+  "items": [
+   {
+    "id": "tray_m",
+    "qty": 1
+   },
+   {
+    "id": "sponge_forceps_9",
+    "qty": 1
+   },
+   {
+    "id": "nh_5_gold",
+    "qty": 1
+   },
+   {
+    "id": "mosq_5_cur",
+    "qty": 2
+   },
+   {
+    "id": "surg_sc_55",
+    "qty": 1
+   },
+   {
+    "id": "tissue_sc_5_cur",
+    "qty": 1
+   },
+   {
+    "id": "iris_sc_45",
+    "qty": 1
+   },
+   {
+    "id": "fc_toothed_5",
+    "qty": 1
+   },
+   {
+    "id": "adson_t_45",
+    "qty": 1
+   },
+   {
+    "id": "adson_p_45",
+    "qty": 1
+   },
+   {
+    "id": "scalpel_3",
+    "qty": 1
+   },
+   {
+    "id": "basin_kidney_s",
+    "qty": 1
+   },
+   {
+    "id": "cup_s",
+    "qty": 2
+   },
+   {
+    "id": "skin_hook_1",
+    "qty": 1
+   },
+   {
+    "id": "cotton_ball",
+    "qty": 4
+   },
+   {
+    "id": "drape_fen",
+    "qty": 1
+   },
+   {
+    "id": "wrap_12_green",
+    "qty": 1
+   },
+   {
+    "id": "wrap_36",
+    "qty": 2
+   }
+  ]
+ }
+]

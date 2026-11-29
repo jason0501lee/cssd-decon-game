@@ -1,0 +1,180 @@
+# 第一章：去污區的第一天
+# 角色 id：me（我）、senior（學姊）、nurse（病房護理師）；表情：normal / happy / serious
+
+~ intro
+供應中心，早上七點五十分。
+今天是你到去污區上班的第一天。
+senior|happy: 早安！你就是新來的吧？我是帶你的學姊。
+senior: 去污區處理的是用過、還沒清洗的器械，所以一進去就要穿好防護裝備。
+senior: 左邊的置物櫃有隔離衣、口罩、手套。穿好再從門口進來找我。
+[objective 到置物櫃穿戴防護裝備]
+=> END
+
+~ locker
+[if ppe] => locker_done
+置物櫃裡放著隔離衣、髮帽、口罩、護目鏡、手套。
+? 進去污區之前，要怎麼穿？
+- 隔離衣、髮帽、口罩、護目鏡、手套都穿好 => ppe_ok
+- 戴口罩就好，手套等一下再戴 => ppe_bad
+- 穿自己的衣服進去，比較方便 => ppe_bad
+
+~ ppe_ok
+你把裝備一件件穿好，對著鏡子確認一次。
+[flag ppe]
+[money 10]
+[objective 進去污區找學姊]
+=> END
+
+~ ppe_bad
+senior|serious: 等一下！去污區的器械都還沒清洗，可能沾著血液、體液。
+senior|serious: 隔離衣、髮帽、口罩、護目鏡、手套，一樣都不能少。
+=> locker
+
+~ locker_done
+置物櫃已經關好了。你身上的防護裝備都穿好了。
+=> END
+
+~ door_locked
+senior|serious: 還沒穿防護裝備不能進去污區喔！先去左邊的置物櫃。
+=> END
+
+~ senior
+[if !met_senior] => senior_first
+[if tray_done] => senior_after
+[if tray_received] => senior_go_table
+senior: 收件窗口那邊有人在等了，先去收件吧。
+=> END
+
+~ senior_first
+[flag met_senior]
+senior|happy: 穿得很好！歡迎來到去污區。
+senior: 我們的工作很單純：病房把用過的盤包從窗口送過來，我們清點、分類、檢查，再送去清洗。
+senior: 分類的規則是這樣：器械放器械籃、不鏽鋼器皿放器皿籃。
+senior: 布類丟布類回收桶，紗布、棉球這些敷料丟一般垃圾，也就是藍色桶子。
+senior|serious: 最重要的是檢查。器械如果鏽蝕、彎曲、斷裂、有裂痕，就要放送修籃。
+senior: 看不清楚就用放大鏡，也可以用紗布擦擦看。擦得掉的是血漬，照常洗就好。
+senior|happy: 有問題隨時來問我，我也會出題考你喔。
+[objective 到收件窗口收件]
+=> END
+
+~ senior_go_table
+senior: 收到盤包了？拿到中間的工作檯清點吧。
+=> END
+
+~ senior_after
+senior: 今天辛苦了。想下班的話，到左邊的置物櫃換衣服就好。
+=> END
+
+~ window_empty
+[if tray_done] => window_done
+[if tray_received] => window_already
+窗口外面還沒有人。
+=> END
+
+~ window_done
+今天的盤包都收完了。
+=> END
+
+~ window_already
+你已經收了 {tray}，先拿去工作檯清點吧。
+=> END
+
+~ window_deliver
+叮咚——窗口的鈴響了。
+nurse: 你好，我是{unit}的。這是用過的 {tray}，麻煩你們了。
+nurse: 裡面的東西我們都沒有動，直接送來了。
+? 要怎麼回應？
+- 好的，我核對一下送件單。 => window_ok
+- 放著就好，我等一下再看。 => window_lazy
+
+~ window_ok
+nurse|happy: 謝謝！那我先回病房了。
+[flag tray_received]
+[objective 到工作檯清點 {tray}]
+=> END
+
+~ window_lazy
+senior|serious: 要當面核對送件單喔，數量不對才能馬上跟單位確認。
+你接過盤包，跟護理師一起核對了送件單。
+nurse|happy: 謝謝！那我先回病房了。
+[flag tray_received]
+[objective 到工作檯清點 {tray}]
+=> END
+
+~ table_need_tray
+不鏽鋼工作檯，擦得很乾淨。
+[if !tray_done] 先到收件窗口收件，才有東西可以清點。
+=> END
+
+~ table_start
+你把 {tray} 放到工作檯上，打開包布。
+[emit start_worktable]
+=> END
+
+~ after_perfect
+senior|happy: 我看了一下，全部分對，該送修的也都抓到了！
+senior: 這一盤賺了 {earned} 元。照這樣做就對了。
+=> after_common
+
+~ after_mistakes
+senior: 有幾個地方放錯了，我幫你記在結果單上。
+senior: 不要急，一件一件看清楚再放。這一盤賺了 {earned} 元。
+=> after_common
+
+~ after_missed
+senior|serious: 等一下，有一支該送修的器械混在器械籃裡。
+senior|serious: 有問題的器械如果沒抓出來，會一路送到手術室。下次要放大檢查喔。
+senior: 這一盤賺了 {earned} 元。
+=> after_common
+
+~ after_common
+senior: 洗的部分今天先交給我。浸泡刷洗、上清洗機那些，之後再教你。
+[objective 到置物櫃換衣服下班]
+=> END
+
+~ day_end_confirm
+? 要換衣服下班了嗎？
+- 下班 => day_end
+- 再待一下 => END
+
+~ day_end
+你脫下防護裝備，丟進污衣桶，仔細洗了手。
+第 {day} 天結束。目前存款 {money} 元。
+[emit end_day]
+=> END
+
+~ new_day
+第 {day} 天，早上七點五十分。
+senior|happy: 早！今天也從穿裝備開始吧。
+[objective 到置物櫃穿戴防護裝備]
+=> END
+
+~ sink
+水槽裡裝著酵素浸泡液。
+senior: 浸泡、刷洗的部分下一章再教你喔。
+=> END
+
+~ washer
+全自動清洗消毒機，正在運轉中，發出嗡嗡聲。
+senior: 清洗機的裝載下一章再教你。
+=> END
+
+~ bin_red
+紅色桶子：生物醫療廢棄物。沾到血液、體液的拋棄式物品丟這裡。
+=> END
+
+~ bin_blue
+藍色桶子：一般垃圾。
+=> END
+
+~ bin_linen
+綠色桶子：布類回收。治療巾、包布都放這裡，送洗衣房。
+=> END
+
+~ shelf
+架子上整齊放著刷子、管腔刷，還有備用的串架。
+=> END
+
+~ sign
+牆上貼著標語：「先穿戴、再接觸；看清楚、再分類。」
+=> END

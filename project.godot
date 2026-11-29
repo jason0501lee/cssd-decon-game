@@ -1,0 +1,32 @@
+; Engine configuration file.
+; 改設定盡量用 Godot 編輯器（專案 → 專案設定），這裡是文字版方便 AI 一起改。
+
+config_version=5
+
+[application]
+
+config/name="去污區物語（暫名）"
+config/description="供應中心去污區的像素 RPG＋視覺小說＋檢查分類遊戲"
+run/main_scene="res://scenes/title.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[autoload]
+
+DB="*res://scripts/autoload/db.gd"
+Game="*res://scripts/autoload/game.gd"
+Dialogue="*res://scripts/autoload/dialogue.gd"
+
+[display]
+
+window/size/viewport_width=480
+window/size/viewport_height=270
+window/size/window_width_override=1440
+window/size/window_height_override=810
+window/stretch/mode="canvas_items"
+window/stretch/scale_mode="integer"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"

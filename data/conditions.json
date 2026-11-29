@@ -1,0 +1,124 @@
+[
+ {
+  "id": "rust",
+  "name": "鏽蝕",
+  "repair": true,
+  "weight": 3,
+  "types": [
+   "sc",
+   "nh",
+   "clamp",
+   "fc",
+   "other"
+  ],
+  "look": "表面有點暗沉。",
+  "magnify": "刃面／工作端有橘褐色鏽斑，表面粗糙。",
+  "wipe": "擦了還在，紗布沾到一點橘色粉末。"
+ },
+ {
+  "id": "crevice_rust",
+  "name": "縫隙鏽蝕",
+  "repair": true,
+  "weight": 2,
+  "types": [
+   "sc",
+   "nh",
+   "clamp"
+  ],
+  "look": "關節縫看起來有點褐色。",
+  "magnify": "褐色卡在關節縫裡，邊緣不規則。",
+  "wipe": "擦不掉：不是血漬，是縫隙鏽蝕。"
+ },
+ {
+  "id": "bent",
+  "name": "彎曲",
+  "repair": true,
+  "weight": 2,
+  "types": [
+   "nh",
+   "clamp",
+   "fc",
+   "sc"
+  ],
+  "look": "好像怪怪的。",
+  "magnify": "工作端兩邊對不齊，尖端歪向一側。",
+  "wipe": "擦拭沒有變化。"
+ },
+ {
+  "id": "broken",
+  "name": "斷裂",
+  "repair": true,
+  "weight": 1,
+  "types": [
+   "clamp",
+   "fc",
+   "other",
+   "sc"
+  ],
+  "look": "形狀好像少了一截。",
+  "magnify": "尖端斷掉一小截，斷面發亮。",
+  "wipe": "擦拭沒有變化。"
+ },
+ {
+  "id": "crack",
+  "name": "裂痕",
+  "repair": true,
+  "weight": 1,
+  "types": [
+   "nh",
+   "clamp",
+   "sc"
+  ],
+  "look": "看不太出來。",
+  "magnify": "關節旁邊有一條細細的裂紋。",
+  "wipe": "擦拭沒有變化，裂紋還在。"
+ },
+ {
+  "id": "blood",
+  "name": "殘留血漬",
+  "repair": false,
+  "weight": 4,
+  "types": [
+   "sc",
+   "nh",
+   "clamp",
+   "fc",
+   "other"
+  ],
+  "look": "關節縫看起來有點褐色。",
+  "magnify": "褐紅色乾掉的殘留物，附著在表面。",
+  "wipe": "擦得掉一些，紗布沾到褐紅色：是殘留血漬，照常清洗（刷洗要多刷）。"
+ },
+ {
+  "id": "scale",
+  "name": "水垢",
+  "repair": false,
+  "weight": 2,
+  "types": [
+   "sc",
+   "nh",
+   "clamp",
+   "fc",
+   "other"
+  ],
+  "look": "表面有一層霧霧的白色。",
+  "magnify": "白色斑點、乾掉的水痕，沒有凹陷。",
+  "wipe": "稍微變淡：是水垢，照常清洗。"
+ },
+ {
+  "id": "discolor",
+  "name": "變色",
+  "repair": false,
+  "weight": 2,
+  "types": [
+   "sc",
+   "nh",
+   "clamp",
+   "fc",
+   "other"
+  ],
+  "look": "表面有彩虹色或藍色光澤。",
+  "magnify": "均勻的色澤變化，表面光滑、沒有凹陷。",
+  "wipe": "擦拭沒有變化，但表面完好：是變色，照常清洗。"
+ }
+]
