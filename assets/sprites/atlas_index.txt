@@ -1,4 +1,6 @@
-tiles.png 16px: 0=floor, 1=wall, 2=window, 3=worktable, 4=sink, 5=washer, 6=locker, 7=door, 8=floor_clean, 9=bin_red, 10=bin_blue, 11=bin_linen, 12=cart, 13=shelf, 14=plant, 15=sign, 16=floor_decon, 17=floor_corridor, 18=floor_wood, 19=floor_orange, 20=floor_blue, 21=shutter, 22=elevator, 23=table_green, 24=deep_sink, 25=washer_pt, 26=locker_gray, 27=handwash, 28=hamper, 29=tv_desk, 30=desk, 31=fridge, 32=machine, 33=door_red, 34=mop_sink, 35=cart_door, 36=pack_shelf, 37=wall_top
+tiles.png 16×16 地板層: 0=floor, 1=wall, 2=window, 3=worktable, 4=sink, 5=washer, 6=locker, 7=door, 8=floor_clean, 9=bin_red, 10=bin_blue, 11=bin_linen, 12=cart, 13=shelf, 14=plant, 15=sign, 16=floor_decon, 17=floor_corridor, 18=floor_wood, 19=floor_orange, 20=floor_blue, 21=shutter, 22=elevator, 23=table_green, 24=deep_sink, 25=washer_pt, 26=locker_gray, 27=handwash, 28=hamper, 29=tv_desk, 30=desk, 31=fridge, 32=machine, 33=door_red, 34=mop_sink, 35=cart_door, 36=pack_shelf, 37=wall_top
+props.png 16×32 物件層（同一個索引，底部對齊格子，有前後遮擋）
 icons.png 32px: 0=clamp, 1=nh, 2=sc, 3=fc, 4=other, 5=lumen, 6=bowl, 7=cup, 8=tray, 9=basin, 10=linen, 11=gauze, 12=band
-player/senior/nurse.png: 3 欄(站、左腳、右腳) x 4 列(下、左、右、上)，每格 16px
-portrait_*.png: 48px，0=normal 1=happy 2=serious
+player/player_ppe/senior/nurse.png: 3 欄(站、左腳、右腳) x 4 列(下、左、右、上)，每格 16×32（約 2.8 頭身）
+stand_*.png: 對話立繪 72×208（約 7 頭身），0=normal 1=happy 2=serious
+portrait_*.png: 舊版 48px 頭像（已不使用）

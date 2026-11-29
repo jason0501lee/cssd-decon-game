@@ -1,5 +1,17 @@
 {
- "me": {"name": "我", "portrait": "res://assets/sprites/portrait_player.png", "sprite": "res://assets/sprites/player_ppe.png"},
- "senior": {"name": "學姊", "portrait": "res://assets/sprites/portrait_senior.png", "sprite": "res://assets/sprites/senior.png"},
- "nurse": {"name": "病房護理師", "portrait": "res://assets/sprites/portrait_nurse.png", "sprite": "res://assets/sprites/nurse.png"}
+ "me": {
+  "name": "我",
+  "sprite": "res://assets/sprites/player_ppe.png",
+  "stand": "res://assets/sprites/stand_player.png"
+ },
+ "senior": {
+  "name": "學姊",
+  "sprite": "res://assets/sprites/senior.png",
+  "stand": "res://assets/sprites/stand_senior.png"
+ },
+ "nurse": {
+  "name": "病房護理師",
+  "sprite": "res://assets/sprites/nurse.png",
+  "stand": "res://assets/sprites/stand_nurse.png"
+ }
 }

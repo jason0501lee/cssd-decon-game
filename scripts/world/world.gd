@@ -9,6 +9,8 @@ const MAP := "res://data/maps/csd.txt"
 const DLG := "res://data/dialogue/ch1.dlg"
 const STEP_TIME := 0.14
 const WALL_TOP := 37
+const WALL_FACE := 1        # props.png 的牆面
+const FLOORS := [".", ",", "w", "o", "u"]
 
 ## 字元 → [tiles.png 第幾格, 能不能走, 互動段落]（地圖由 tools/build_map.py 產生）
 const LEGEND := {
@@ -36,6 +38,8 @@ var facing := "down"
 var moving := false
 var busy := false
 var npcs := {}          # cell -> {id, sprite}
+var props_tex: Texture2D
+var things: Node2D      # 物件＋人物（依 y 排前後）
 
 var _hud_obj: Label
 var _hud_money: Label
@@ -49,9 +53,10 @@ func _ready() -> void:
 		if line.strip_edges() != "":
 			grid.append(line)
 	queue_redraw()
+	_build_props()
 	_spawn_npc("senior", SENIOR_CELL, "down")
 	player = _make_sprite("res://assets/sprites/player_ppe.png" if Game.flag("ppe") else "res://assets/sprites/player.png")
-	add_child(player)
+	things.add_child(player)
 	if Game.player_pos != Vector2i(-1, -1):
 		player_cell = Game.player_pos
 		facing = "up"
@@ -96,18 +101,64 @@ func _on_enter() -> void:
 
 
 # ------------------------------------------------------------ 畫地圖
+## 地板層：牆一律畫牆頂；物件底下補上周圍房間的地板
 func _draw() -> void:
 	for y in grid.size():
 		for x in grid[y].length():
-			var info: Array = LEGEND.get(grid[y][x], LEGEND["#"])
-			var idx: int = info[0]
-			if grid[y][x] == "#" and _tile(Vector2i(x, y + 1)) == "#":
-				idx = WALL_TOP        # 下面還是牆：畫牆頂；下面是地板：畫牆面
+			var ch := grid[y][x]
+			var idx: int
+			if ch == "#":
+				idx = WALL_TOP
+			elif ch in FLOORS:
+				idx = LEGEND[ch][0]
+			else:
+				idx = LEGEND[_floor_near(Vector2i(x, y))][0]
 			draw_texture_rect_region(tiles, Rect2(OFFSET + Vector2(x, y) * TILE, Vector2(TILE, TILE)), Rect2(idx * TILE, 0, TILE, TILE))
 
 
+## 物件底下該鋪哪種地板：看上下左右最多的那種
+func _floor_near(c: Vector2i) -> String:
+	var count := {}
+	for d in [Vector2i(0, 1), Vector2i(0, -1), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(1, 1), Vector2i(-1, 1)]:
+		var t := _tile(c + d)
+		if t in FLOORS:
+			count[t] = count.get(t, 0) + 1
+	var best := "."
+	for k in count:
+		if count[k] > count.get(best, 0):
+			best = k
+	return best
+
+
+## 物件層：牆面、門、櫃子、機器…都是 16×32，底部對齊格子，跟人物一起依 y 排前後
+func _build_props() -> void:
+	props_tex = load("res://assets/sprites/props.png")
+	things = Node2D.new()
+	things.y_sort_enabled = true
+	add_child(things)
+	for y in grid.size():
+		for x in grid[y].length():
+			var ch := grid[y][x]
+			if ch in FLOORS:
+				continue
+			var idx: int = LEGEND.get(ch, LEGEND["#"])[0]
+			if ch == "#":
+				var below := _tile(Vector2i(x, y + 1))
+				if below == "#" or below == "":
+					continue          # 只有面對房間的牆才畫牆面
+				idx = WALL_FACE
+			var sp := Sprite2D.new()
+			sp.texture = props_tex
+			sp.region_enabled = true
+			sp.region_rect = Rect2(idx * TILE, 0, TILE, TILE * 2)
+			sp.offset = Vector2(0, -TILE)
+			sp.position = _cell_pos(Vector2i(x, y))
+			things.add_child(sp)
+
+
+## 格子的「腳底」位置（底部中央）：人物和物件都用這個點排前後
 func _cell_pos(c: Vector2i) -> Vector2:
-	return OFFSET + Vector2(c) * TILE + Vector2(TILE / 2.0, TILE / 2.0)
+	return OFFSET + Vector2(c) * TILE + Vector2(TILE / 2.0, TILE)
 
 
 func _tile(c: Vector2i) -> String:
@@ -121,6 +172,7 @@ func _make_sprite(path: String) -> Sprite2D:
 	s.texture = load(path)
 	s.hframes = 3
 	s.vframes = 4
+	s.offset = Vector2(0, -TILE)   # 16×32 人物，腳踩在格子底部
 	return s
 
 
@@ -128,7 +180,7 @@ func _spawn_npc(id: String, cell: Vector2i, dir: String) -> void:
 	var s := _make_sprite(DB.characters[id].sprite)
 	s.position = _cell_pos(cell)
 	s.frame = DIR_ROW[dir] * 3
-	add_child(s)
+	things.add_child(s)
 	npcs[cell] = {"id": id, "sprite": s}
 
 

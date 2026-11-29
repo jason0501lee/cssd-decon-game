@@ -18,7 +18,7 @@ var _tween: Tween
 var _choosing := false
 
 var _box: PanelContainer
-var _portrait: TextureRect
+var _stand: TextureRect     # 對話立繪（約 7 頭身）
 var _name: Label
 var _text: RichTextLabel
 var _arrow: Label
@@ -42,6 +42,12 @@ func _build() -> void:
 	root.theme = Game.theme      # CanvasLayer 底下不會繼承視窗主題，要自己設
 	add_child(root)
 
+	_stand = TextureRect.new()
+	_stand.size = Vector2(72, 208)
+	_stand.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stand.hide()
+	root.add_child(_stand)
+
 	_box = PanelContainer.new()
 	_box.position = Vector2(6, 196)
 	_box.size = Vector2(468, 68)
@@ -51,11 +57,6 @@ func _build() -> void:
 	var hb := HBoxContainer.new()
 	hb.add_theme_constant_override("separation", 6)
 	_box.add_child(hb)
-	_portrait = TextureRect.new()
-	_portrait.custom_minimum_size = Vector2(48, 48)
-	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
-	_portrait.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	hb.add_child(_portrait)
 	var vb := VBoxContainer.new()
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 1)
@@ -112,6 +113,7 @@ func play(path: String, label: String = "start") -> void:
 		push_error("劇情檔 %s 沒有段落 %s" % [path, label])
 	_box.hide()
 	_arrow.hide()
+	_stand.hide()
 	active = false
 
 
@@ -121,15 +123,17 @@ func say(who: String, text: String, emo: String = "normal") -> void:
 	var c: Dictionary = DB.characters.get(who, {})
 	_name.text = c.get("name", "")
 	_name.visible = _name.text != ""
-	var pic: String = c.get("portrait", "")
+	var pic: String = c.get("stand", "")
 	if pic != "":
 		var at := AtlasTexture.new()
 		at.atlas = load(pic)
-		at.region = Rect2(["normal", "happy", "serious"].find(emo) * 48, 0, 48, 48)
-		_portrait.texture = at
-		_portrait.show()
+		at.region = Rect2(maxi(0, ["normal", "happy", "serious"].find(emo)) * 72, 0, 72, 208)
+		_stand.texture = at
+		# 自己站右邊，其他人站左邊；立繪下半身被對話框蓋住（視覺小說的擺法）
+		_stand.position = Vector2(400 if who == "me" else 8, 30)
+		_stand.show()
 	else:
-		_portrait.hide()
+		_stand.hide()
 	_text.text = _fmt(text)
 	_text.visible_ratio = 0.0
 	_box.show()
@@ -144,6 +148,7 @@ func say(who: String, text: String, emo: String = "normal") -> void:
 	if not was_active:
 		_box.hide()
 		_arrow.hide()
+		_stand.hide()
 		active = false
 
 

@@ -26,6 +26,12 @@ func _ready() -> void:
 	_open("res://scenes/world.tscn")
 	await _wait(90)
 	await _shot("2_world_intro")
+	for i in 3:
+		_press("interact")
+		await _wait(8)
+		_press("interact")
+		await _wait(25)
+	await _shot("2b_stand")
 	# 3. 置物櫃選項
 	while Dialogue.active:
 		_press("interact")
