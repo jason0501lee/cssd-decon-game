@@ -18,7 +18,8 @@
 | L／S | | | 串 L／S 串架 |
 
 ## 目前內容（第一章垂直切片）
-- 更衣室穿防護裝備（選擇題）→ 進去污區找學姊 → 收件窗口跟護理師收件 → 工作檯清點分類 → 學姊講評 → 下班換日。
+- 地圖依供應中心「作業動線」平面圖與實景影片排列：更衣室 → 著裝區 → 走廊紅門 → 去污區（接收窗口、污物電梯、清點工作檯、手工清洗室、清洗鍋）→ 卸裝區下班。
+- 著裝區穿防護裝備（選擇題）→ 進去污區找學姊 → 收件窗口跟護理師收件 → 工作檯清點分類 → 學姊講評 → 下班換日。
 - 工作檯：12 種盤包、72 種品項、8 種器械異常（鏽蝕、縫隙鏽蝕、彎曲、斷裂、裂痕、殘留血漬、水垢、變色），放大鏡和擦拭會給不同線索。
 - 學姊每天可以抽考一題（題庫在 `data/quiz.json`）。
 - 金錢、天數、存檔（`user://save.json`）。
@@ -32,14 +33,14 @@ data/            遊戲資料（改這裡就能改內容，不用改程式）
   quiz.json        學姊抽考題
   characters.json  角色名字與立繪
   dialogue/*.dlg   劇情腳本（格式見 scripts/dialogue/dlg_parser.gd 開頭）
-  maps/*.txt       地圖（一個字元一格，圖例見 scripts/world/world.gd 的 LEGEND）
+  maps/csd.txt     地圖（由 tools/build_map.py 依實際平面圖產生；圖例見 world.gd 的 LEGEND）
 scripts/
   autoload/        全域：DB（資料）、Game（狀態、存檔、主題）、Dialogue（對話框）
   world/           地圖、走動、互動
   minigames/       tray_session.gd＝分類規則；worktable.gd＝工作檯畫面
 scenes/            title / world / worktable
 assets/            字型（俐方體11號，OFL 授權）、暫用像素圖
-tools/             build_data.py（產生資料）、gen_sprites.py（產生暫用圖）
+tools/             build_data.py（資料）、build_map.py（地圖）、gen_sprites.py（暫用圖）
 tests/             自動測試與自動截圖
 docs/              遊戲設計文件、任務清單
 ```

@@ -1,27 +1,32 @@
 extends Node2D
 ## 去污區地圖（RPG Maker 式格子移動）。
-## 地圖畫在 data/maps/decon.txt，一個字元一格；圖例見 LEGEND。
+## 地圖畫在 data/maps/csd.txt（由 tools/build_map.py 產生），一個字元一格；圖例見 LEGEND。
 ## 互動：面向物件按 Z / 空白鍵 / Enter。
 
 const TILE := 16
-const OFFSET := Vector2(0, 7)
+const OFFSET := Vector2.ZERO
+const MAP := "res://data/maps/csd.txt"
 const DLG := "res://data/dialogue/ch1.dlg"
 const STEP_TIME := 0.14
+const WALL_TOP := 37
 
-## 字元 → [tiles.png 第幾格, 能不能走, 互動段落]
+## 字元 → [tiles.png 第幾格, 能不能走, 互動段落]（地圖由 tools/build_map.py 產生）
 const LEGEND := {
-	"#": [1, false, ""], ".": [0, true, ""], ",": [8, true, ""],
-	"W": [2, false, "window"], "T": [3, false, "table"], "S": [4, false, "sink"],
-	"M": [5, false, "washer"], "L": [6, false, "locker"], "D": [7, true, "door"],
+	"#": [1, false, ""], ".": [16, true, ""], ",": [17, true, ""], "w": [18, true, ""], "o": [19, false, ""], "u": [20, false, ""],
+	"W": [21, false, "window"], "E": [22, false, "elevator"], "T": [23, false, "table"], "S": [24, false, "sink"],
+	"M": [25, false, "washer"], "K": [26, false, "staff_locker"], "h": [27, false, "handwash"], "X": [28, false, "hamper"],
+	"V": [29, false, "tv"], "B": [30, false, "desk"], "F": [31, false, "fridge"], "Y": [32, false, "machine"],
+	"D": [33, true, "door"], "d": [7, true, ""], "J": [34, false, "mop_sink"], "G": [35, false, "cart_door"],
+	"A": [36, false, ""], "L": [6, false, "locker"], "H": [13, false, "shelf"], "C": [12, false, "cart"],
 	"r": [9, false, "bin_red"], "b": [10, false, "bin_blue"], "g": [11, false, "bin_linen"],
-	"C": [12, false, "shelf"], "H": [13, false, "shelf"], "P": [14, false, ""], "!": [15, false, "sign"],
+	"Q": [7, false, "clean_door"], "Z": [7, false, "machine_door"], "P": [14, false, ""], "!": [15, false, "sign"],
 }
 const DIRS := {"down": Vector2i(0, 1), "left": Vector2i(-1, 0), "right": Vector2i(1, 0), "up": Vector2i(0, -1)}
 const DIR_ROW := {"down": 0, "left": 1, "right": 2, "up": 3}
 
-const START := Vector2i(2, 3)
-const SENIOR_CELL := Vector2i(17, 8)
-const NURSE_CELL := Vector2i(14, 1)
+const START := Vector2i(34, 13)        # 更衣室
+const SENIOR_CELL := Vector2i(13, 10)  # 工作檯旁
+const NURSE_CELL := Vector2i(10, 1)    # 接收窗口外
 
 var grid: Array[String] = []
 var tiles: Texture2D
@@ -39,7 +44,7 @@ var _fade: ColorRect
 
 func _ready() -> void:
 	tiles = load("res://assets/sprites/tiles.png")
-	var f := FileAccess.open("res://data/maps/decon.txt", FileAccess.READ)
+	var f := FileAccess.open(MAP, FileAccess.READ)
 	for line in f.get_as_text().split("\n"):
 		if line.strip_edges() != "":
 			grid.append(line)
@@ -52,6 +57,14 @@ func _ready() -> void:
 		facing = "up"
 	player.position = _cell_pos(player_cell)
 	_set_frame(0)
+	var cam := Camera2D.new()          # 鏡頭跟著玩家，不超出地圖
+	cam.limit_left = 0
+	cam.limit_top = 0
+	cam.limit_right = grid[0].length() * TILE
+	cam.limit_bottom = grid.size() * TILE
+	cam.position_smoothing_enabled = true
+	cam.position_smoothing_speed = 10.0
+	player.add_child(cam)
 	_build_hud()
 	_refresh_nurse()
 	Dialogue.event.connect(_on_dialogue_event)
@@ -87,7 +100,10 @@ func _draw() -> void:
 	for y in grid.size():
 		for x in grid[y].length():
 			var info: Array = LEGEND.get(grid[y][x], LEGEND["#"])
-			draw_texture_rect_region(tiles, Rect2(OFFSET + Vector2(x, y) * TILE, Vector2(TILE, TILE)), Rect2(info[0] * TILE, 0, TILE, TILE))
+			var idx: int = info[0]
+			if grid[y][x] == "#" and _tile(Vector2i(x, y + 1)) == "#":
+				idx = WALL_TOP        # 下面還是牆：畫牆頂；下面是地板：畫牆面
+			draw_texture_rect_region(tiles, Rect2(OFFSET + Vector2(x, y) * TILE, Vector2(TILE, TILE)), Rect2(idx * TILE, 0, TILE, TILE))
 
 
 func _cell_pos(c: Vector2i) -> Vector2:
@@ -235,12 +251,11 @@ func _interact() -> void:
 			else:
 				_talk("table_need_tray")
 		"locker":
-			if Game.flag("tray_done"):
-				_talk("day_end_confirm")
-			else:
-				await _talk("locker")
-				if Game.flag("ppe"):
-					player.texture = load("res://assets/sprites/player_ppe.png")
+			await _talk("locker")
+			if Game.flag("ppe"):
+				player.texture = load("res://assets/sprites/player_ppe.png")
+		"hamper":
+			_talk("day_end_confirm" if Game.flag("tray_done") else "hamper")
 		_:
 			_talk(info[2])
 

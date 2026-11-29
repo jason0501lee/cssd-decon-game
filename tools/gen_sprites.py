@@ -23,13 +23,21 @@ P = {k: hexc(v) for k, v in {
     "scrub": "4f9ab0", "scrubsh": "3a7a8d", "scrub2": "d97a9a", "scrub2sh": "b75d7d",
     "white": "f4f6f7", "whitesh": "cfd6da", "mask": "9fd3e0", "gown": "e8d27a", "gownsh": "c9b35e",
     "warm": "e6dccb", "warm2": "d8ccb8", "black": "1b1f22",
+    "terr": "cfcac0", "terr2": "c2bdb2", "terrdot": "a9a397", "beige": "e7dcc6", "beige2": "dccfb5",
+    "woodf": "9a5a34", "woodf2": "87492a", "orange": "c9783e", "orange2": "b86a33",
+    "bluef": "2f4f8f", "bluef2": "7f9ccf", "tile": "eee6d6", "rail": "c79a63", "doorred": "b8322e",
+
 }.items()}
 
 def new(w, h): return Image.new("RGBA", (w, h), (0, 0, 0, 0))
 
 # ---------------------------------------------------------------- 地圖圖塊
 TILES = ["floor", "wall", "window", "worktable", "sink", "washer", "locker", "door",
-         "floor_clean", "bin_red", "bin_blue", "bin_linen", "cart", "shelf", "plant", "sign"]
+         "floor_clean", "bin_red", "bin_blue", "bin_linen", "cart", "shelf", "plant", "sign",
+         # 依實景追加（第 16 格起）
+         "floor_decon", "floor_corridor", "floor_wood", "floor_orange", "floor_blue",
+         "shutter", "elevator", "table_green", "deep_sink", "washer_pt", "locker_gray",
+         "handwash", "hamper", "tv_desk", "desk", "fridge", "machine", "door_red", "mop_sink", "cart_door", "pack_shelf", "wall_top"]
 
 def tile(name):
     im = new(T, T); d = ImageDraw.Draw(im)
@@ -40,8 +48,8 @@ def tile(name):
     if name == "floor": floor()
     elif name == "floor_clean": floor("warm", "warm2", "warm2")
     elif name == "wall":
-        d.rectangle([0, 0, 15, 15], fill=P["wall"]); d.rectangle([0, 0, 15, 4], fill=P["walltop"])
-        d.line([0, 5, 15, 5], fill=P["wallhi"]); d.line([0, 15, 15, 15], fill=P["ink"])
+        d.rectangle([0, 0, 15, 15], fill=P["tile"]); d.rectangle([0, 0, 15, 3], fill=P["walltop"])
+        d.rectangle([0, 9, 15, 15], fill=P["beige2"]); d.line([0, 8, 15, 8], fill=P["rail"]); d.line([7, 9, 7, 15], fill=P["beige"]); d.line([0, 15, 15, 15], fill=P["ink"])
     elif name == "window":
         d.rectangle([0, 0, 15, 15], fill=P["wall"]); d.rectangle([1, 2, 14, 10], fill=P["waterhi"])
         d.line([8, 2, 8, 10], fill=P["steeldk"]); d.rectangle([0, 11, 15, 15], fill=P["steel"])
@@ -78,6 +86,67 @@ def tile(name):
         floor(); d.rectangle([5, 10, 10, 15], fill=P["wood"]); d.ellipse([3, 2, 12, 11], fill=P["green"]); d.point([6, 5], fill=P["greenhi"])
     elif name == "sign":
         d.rectangle([0, 0, 15, 15], fill=P["wall"]); d.rectangle([2, 3, 13, 11], fill=P["amber"]); d.line([4, 6, 11, 6], fill=P["ink"]); d.line([4, 8, 9, 8], fill=P["ink"])
+    elif name in ("floor_decon", "floor_corridor"):
+        a, b = ("terr", "terr2") if name == "floor_decon" else ("beige", "beige2")
+        d.rectangle([0, 0, 15, 15], fill=P[a])
+        rnd = random.Random(7 if name == "floor_decon" else 9)
+        for _ in range(10): d.point([rnd.randint(0, 15), rnd.randint(0, 15)], fill=P["terrdot"] if name == "floor_decon" else P[b])
+        d.line([0, 15, 15, 15], fill=P[b])
+    elif name == "floor_wood":
+        d.rectangle([0, 0, 15, 15], fill=P["woodf"])
+        for y in (3, 7, 11, 15): d.line([0, y, 15, y], fill=P["woodf2"])
+        for pt in ([5, 1], [11, 5], [3, 9], [9, 13]): d.point(pt, fill=P["woodf2"])
+    elif name == "floor_orange":
+        d.rectangle([0, 0, 15, 15], fill=P["orange"]); d.line([0, 15, 15, 15], fill=P["orange2"]); d.point([4, 4], fill=P["beige"])
+    elif name == "floor_blue":
+        d.rectangle([0, 0, 15, 15], fill=P["bluef2"]); d.rectangle([0, 0, 7, 7], fill=P["bluef"]); d.rectangle([8, 8, 15, 15], fill=P["bluef"])
+    elif name == "shutter":
+        d.rectangle([0, 0, 15, 15], fill=P["tile"])
+        for y in range(1, 11, 2): d.line([1, y, 14, y], fill=P["steelhi"]); d.line([1, y + 1, 14, y + 1], fill=P["steel"])
+        d.rectangle([0, 11, 15, 15], fill=P["steel"]); d.rectangle([0, 11, 15, 12], fill=P["green"]); d.line([0, 15, 15, 15], fill=P["ink"])
+    elif name == "elevator":
+        d.rectangle([0, 0, 15, 15], fill=P["steeldk"]); d.rectangle([1, 1, 14, 15], fill=P["steel"])
+        d.line([7, 1, 7, 15], fill=P["steeldk"]); d.line([8, 1, 8, 15], fill=P["steelhi"])
+    elif name == "table_green":
+        d.rectangle([0, 0, 15, 15], fill=P["terr"])
+        d.rectangle([0, 1, 15, 11], fill=P["steel"]); d.rectangle([1, 2, 14, 9], fill=P["green"]); d.line([1, 2, 14, 2], fill=P["greenhi"])
+        d.rectangle([0, 11, 15, 15], fill=P["steeldk"]); d.rectangle([3, 13, 6, 13], fill=P["amber"])
+    elif name == "deep_sink":
+        d.rectangle([0, 0, 15, 15], fill=P["tile"]); d.rectangle([0, 3, 15, 15], fill=P["steel"]); d.rectangle([2, 4, 13, 10], fill=P["steeldk"])
+        d.rectangle([3, 6, 12, 10], fill=P["water"]); d.line([0, 3, 15, 3], fill=P["steelhi"]); d.line([12, 0, 12, 4], fill=P["black"]); d.rectangle([2, 12, 6, 14], fill=P["steelhi"])
+    elif name == "washer_pt":
+        d.rectangle([0, 0, 15, 15], fill=P["steel"]); d.rectangle([2, 2, 13, 13], fill=P["ink"]); d.rectangle([3, 3, 12, 12], fill=P["steeldk"])
+        for y in (5, 8, 11): d.line([4, y, 11, y], fill=P["steelhi"])
+        d.line([0, 0, 15, 0], fill=P["steelhi"]); d.line([0, 15, 15, 15], fill=P["ink"])
+    elif name == "locker_gray":
+        d.rectangle([0, 0, 15, 15], fill=hexc("a7b0a3")); d.line([7, 0, 7, 15], fill=P["steeldk"]); d.line([0, 7, 15, 7], fill=P["steeldk"])
+        for x in (3, 11): d.rectangle([x - 1, 2, x + 1, 3], fill=P["white"]); d.rectangle([x - 1, 10, x + 1, 11], fill=P["white"])
+        d.line([0, 15, 15, 15], fill=P["ink"])
+    elif name == "handwash":
+        d.rectangle([0, 0, 15, 15], fill=P["tile"]); d.rectangle([2, 0, 13, 4], fill=P["waterhi"]); d.rectangle([1, 6, 14, 12], fill=P["white"])
+        d.ellipse([4, 7, 11, 11], fill=P["whitesh"]); d.rectangle([7, 4, 8, 7], fill=P["steelhi"])
+    elif name == "hamper":
+        d.rectangle([0, 0, 15, 15], fill=P["beige"]); d.rectangle([3, 4, 12, 15], fill=P["steeldk"]); d.rectangle([2, 3, 13, 5], fill=P["white"]); d.rectangle([4, 7, 11, 13], fill=P["gown"])
+    elif name == "tv_desk":
+        d.rectangle([0, 0, 15, 15], fill=P["tile"]); d.rectangle([1, 1, 14, 9], fill=P["black"]); d.rectangle([2, 2, 13, 8], fill=hexc("2c3e50")); d.rectangle([0, 11, 15, 15], fill=P["woodhi"])
+    elif name == "desk":
+        d.rectangle([0, 0, 15, 15], fill=P["woodf"]); d.rectangle([0, 2, 15, 12], fill=P["woodhi"]); d.line([0, 12, 15, 12], fill=P["wood"]); d.rectangle([4, 5, 7, 7], fill=P["red"]); d.rectangle([9, 4, 12, 8], fill=P["white"])
+    elif name == "fridge":
+        d.rectangle([0, 0, 15, 15], fill=P["tile"]); d.rectangle([2, 0, 13, 15], fill=P["steelhi"]); d.line([2, 6, 13, 6], fill=P["steeldk"]); d.line([11, 2, 11, 4], fill=P["steeldk"]); d.line([11, 8, 11, 12], fill=P["steeldk"])
+    elif name == "machine":
+        d.rectangle([0, 0, 15, 15], fill=P["terr"]); d.rectangle([1, 1, 14, 15], fill=P["blue"]); d.rectangle([3, 3, 7, 7], fill=P["bluehi"]); d.point([11, 4], fill=P["greenhi"]); d.point([11, 6], fill=P["amber"])
+    elif name == "door_red":
+        d.rectangle([0, 0, 15, 15], fill=P["wall"]); d.rectangle([2, 1, 13, 15], fill=P["doorred"]); d.rectangle([4, 3, 11, 8], fill=hexc("9e2a27")); d.point([11, 10], fill=P["amber"])
+    elif name == "mop_sink":
+        d.rectangle([0, 0, 15, 15], fill=P["tile"]); d.rectangle([3, 7, 12, 13], fill=P["white"]); d.rectangle([5, 8, 10, 11], fill=P["whitesh"]); d.rectangle([12, 2, 13, 14], fill=P["wood"]); d.rectangle([1, 12, 4, 15], fill=P["red"])
+    elif name == "cart_door":
+        d.rectangle([0, 0, 15, 15], fill=P["wall"]); d.rectangle([1, 1, 14, 15], fill=P["steel"]); d.line([7, 1, 7, 15], fill=P["steeldk"]); d.rectangle([3, 6, 5, 7], fill=P["steelhi"]); d.rectangle([10, 6, 12, 7], fill=P["steelhi"])
+    elif name == "pack_shelf":
+        d.rectangle([0, 0, 15, 15], fill=P["steeldk"])
+        for y in (5, 10, 15): d.line([0, y, 15, y], fill=P["steelhi"])
+        for y in (1, 6, 11): d.rectangle([1, y, 6, y + 3], fill=P["green"]); d.rectangle([8, y, 14, y + 3], fill=P["greenhi"])
+    elif name == "wall_top":
+        d.rectangle([0, 0, 15, 15], fill=P["walltop"]); d.line([0, 0, 15, 0], fill=P["wall"]); d.point([4, 6], fill=P["wall"]); d.point([11, 11], fill=P["wall"])
     return im
 
 atlas = new(T * len(TILES), T)

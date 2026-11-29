@@ -17,6 +17,7 @@ func _ready() -> void:
 	test_session_perfect()
 	test_session_mistakes()
 	test_session_many_seeds()
+	test_map()
 	print("ALL PASS（%d 項檢查）" % checks if fails == 0 else "FAILED: %d / %d" % [fails, checks])
 	get_tree().quit(1 if fails else 0)
 
@@ -58,7 +59,7 @@ func test_dialogue() -> void:
 	# 世界場景會用到的段落都要存在
 	var ch1 := DlgParser.parse_file("res://data/dialogue/ch1.dlg")
 	for lb in ["intro", "locker", "door_locked", "senior", "window_deliver", "window_empty", "table_start", "table_need_tray",
-			"after_perfect", "after_mistakes", "after_missed", "day_end_confirm", "new_day", "sink", "washer", "bin_red", "bin_blue", "bin_linen", "shelf", "sign"]:
+			"after_perfect", "after_mistakes", "after_missed", "day_end_confirm", "new_day", "sink", "washer", "bin_red", "bin_blue", "bin_linen", "shelf", "sign", "hamper", "elevator", "cart_door", "cart", "mop_sink", "clean_door", "machine_door", "machine", "staff_locker", "handwash", "tv", "desk", "fridge"]:
 		check(ch1.has(lb), "ch1.dlg 有段落 " + lb)
 	var t := DlgParser.parse("~ a\nsenior|happy: 你好\n? 問題\n- 甲 => b\n- 乙 => END [if x]\n~ b\n[money 5]\n[if !x] => END")
 	check(t.a[0].who == "senior" and t.a[0].emo == "happy", "台詞解析")
@@ -129,3 +130,35 @@ func test_session_many_seeds() -> void:
 				check(p.it.type in DBn.condition(p.cond).types, "%s 的狀況 %s 適用此型別" % [p.it.name, p.cond])
 		play_perfect(s)
 		check(s.report().mistakes.is_empty(), "seed %d 完美操作無錯誤" % seed)
+
+
+func test_map() -> void:
+	var W = load("res://scripts/world/world.gd")
+	var ch1 := DlgParser.parse_file(W.DLG)
+	var f := FileAccess.open(W.MAP, FileAccess.READ)
+	var g := []
+	for line in f.get_as_text().split("\n"):
+		if line != "":
+			g.append(line)
+	for y in g.size():
+		check(g[y].length() == g[0].length(), "地圖第 %d 列寬度一致" % y)
+		for x in g[y].length():
+			var ch: String = g[y][x]
+			check(W.LEGEND.has(ch), "地圖字元 %s 有圖例" % ch)
+			var lb: String = W.LEGEND.get(ch, [0, false, ""])[2]
+			if lb != "" and lb not in ["window", "table", "locker", "door"]:
+				check(ch1.has(lb), "互動段落 %s 存在" % lb)
+	# 從更衣室走得到：著裝櫃、紅門、窗口前、工作檯旁、學姊旁、卸裝區
+	var seen := {W.START: true}
+	var q := [W.START]
+	while not q.is_empty():
+		var c: Vector2i = q.pop_front()
+		for d in W.DIRS.values():
+			var n: Vector2i = c + d
+			if n.y < 0 or n.y >= g.size() or n.x < 0 or n.x >= g[n.y].length() or seen.has(n):
+				continue
+			if W.LEGEND[g[n.y][n.x]][1]:
+				seen[n] = true
+				q.append(n)
+	for c in [Vector2i(26, 11), Vector2i(22, 11), Vector2i(10, 3), Vector2i(8, 10), Vector2i(13, 9), Vector2i(22, 12)]:
+		check(seen.has(c), "從更衣室走得到 %s" % c)

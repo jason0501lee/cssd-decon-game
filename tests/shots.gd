@@ -31,7 +31,7 @@ func _ready() -> void:
 		_press("interact")
 		await _wait(20)
 	var w = cur
-	w.player_cell = Vector2i(2, 2)
+	w.player_cell = Vector2i(26, 11)
 	w.facing = "up"
 	w.player.position = w._cell_pos(w.player_cell)
 	w._interact()
@@ -46,13 +46,21 @@ func _ready() -> void:
 		await _wait(20)
 	# 4. 進去污區跟學姊說話後，護理師出現
 	Game.set_flag("met_senior")
-	w.player_cell = Vector2i(14, 3)
+	w.player_cell = Vector2i(10, 3)
 	w.facing = "up"
 	w.player.position = w._cell_pos(w.player_cell)
 	w._set_frame(0)
 	w._refresh_nurse()
-	await _wait(10)
+	await _wait(30)
 	await _shot("4_world_nurse")
+	w.player_cell = Vector2i(14, 12)
+	w.player.position = w._cell_pos(w.player_cell)
+	await _wait(30)
+	await _shot("4b_world_decon")
+	w.player_cell = Vector2i(28, 13)
+	w.player.position = w._cell_pos(w.player_cell)
+	await _wait(30)
+	await _shot("4c_world_staff")
 	# 5. 小遊戲
 	Game.current_tray = Game.roll_tray()
 	Game.day = 3
