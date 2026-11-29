@@ -3,6 +3,16 @@
 供應中心去污區的 2D 像素遊戲：**RPG Maker 式地圖走動＋視覺小說劇情＋《Probably Stolen》／《Papers, Please》式的檢查分類**。
 引擎：**Godot 4.7**（GDScript）。由舊版 HTML 小遊戲「去污區收件窗口」重做。
 
+## 線上試玩
+- itch.io：https://jasonchien.itch.io/cssd-decon-story
+- GitHub Pages：https://jason0501lee.github.io/cssd-decon-game/godot/
+（舊版 HTML：https://jasonchien.itch.io/spddeconsim 、https://jason0501lee.github.io/cssd-decon-game/）
+
+## 自動發布
+推到 `godot` 分支 → GitHub Actions（`.github/workflows/web-deploy.yml`）跑測試 → 匯出網頁版 →
+放到 GitHub Pages `/godot/`（寫進 main 分支的 godot/ 資料夾）→ 用 butler 上傳 itch.io（repo secret `BUTLER_API_KEY`）。
+測試沒過就不會發布。
+
 ## 怎麼開
 1. 安裝 [Godot 4.7](https://godotengine.org/download)（標準版即可，不用 .NET 版）。
 2. Godot 專案管理員 → 匯入 → 選這個資料夾的 `project.godot`。
