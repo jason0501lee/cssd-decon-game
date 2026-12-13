@@ -37,7 +37,9 @@ TILES = ["floor", "wall", "window", "worktable", "sink", "washer", "locker", "do
          # 依實景追加（第 16 格起）
          "floor_decon", "floor_corridor", "floor_wood", "floor_orange", "floor_blue",
          "shutter", "elevator", "table_green", "deep_sink", "washer_pt", "locker_gray",
-         "handwash", "hamper", "tv_desk", "desk", "fridge", "machine", "door_red", "mop_sink", "cart_door", "pack_shelf", "wall_top"]
+         "handwash", "hamper", "tv_desk", "desk", "fridge", "machine", "door_red", "mop_sink", "cart_door", "pack_shelf", "wall_top",
+         # 辦公區實景（第 38 格起）
+         "iv_pole", "med_device", "walker", "lamp", "corkboard", "bench_white", "water_dispenser", "steel_cabinet", "poster_flow", "poster_quality", "poster_ppe", "poster_safety", "wc_f", "wc_m", "room_sign", "bookcase", "entrance", "meeting_table", "rack_cart", "corkboard2"]
 
 def tile(name):
     im = new(T, T); d = ImageDraw.Draw(im)

@@ -22,11 +22,20 @@ const LEGEND := {
 	"A": [36, false, ""], "L": [6, false, "locker"], "H": [13, false, "shelf"], "C": [12, false, "cart"],
 	"r": [9, false, "bin_red"], "b": [10, false, "bin_blue"], "g": [11, false, "bin_linen"],
 	"Q": [7, false, "clean_door"], "Z": [7, false, "machine_door"], "P": [14, false, ""], "!": [15, false, "sign"],
+	# 辦公區（依實景照片）：走廊看板、醫療器械供應室、會議室、洗手間、洗車機、出入口
+	"1": [46, false, "poster_flow"], "2": [47, false, "poster_quality"], "3": [48, false, "poster_ppe"], "4": [49, false, "poster_safety"],
+	"n": [52, false, "sign_supply"], "N": [54, false, "entrance"], "f": [50, false, "wc"], "v": [51, false, "wc"],
+	"I": [38, false, "eq_ivpole"], "R": [39, false, "eq_device"], "k": [40, false, "eq_walker"], "l": [41, false, "eq_lamp"],
+	"c": [42, false, "board_supply"], "e": [43, false, "supply_bench"], "q": [44, false, "water"], "s": [45, false, "steel_cabinet"],
+	"a": [56, false, "rack_cart"], "y": [53, false, "bookcase"], "j": [57, false, "board_meeting"], "U": [55, false, "meeting_table"],
+	"O": [25, false, "cart_washer"],
 }
+## 掛在牆上的物件：地板層畫牆頂，不畫地板
+const ON_WALL := ["1", "2", "3", "4", "n", "N", "f", "v", "c", "j"]
 const DIRS := {"down": Vector2i(0, 1), "left": Vector2i(-1, 0), "right": Vector2i(1, 0), "up": Vector2i(0, -1)}
 const DIR_ROW := {"down": 0, "left": 1, "right": 2, "up": 3}
 
-const START := Vector2i(34, 13)        # 更衣室
+const START := Vector2i(35, 18)        # 男更衣室
 const SENIOR_CELL := Vector2i(13, 10)  # 工作檯旁
 const NURSE_CELL := Vector2i(10, 1)    # 接收窗口外
 
@@ -107,7 +116,7 @@ func _draw() -> void:
 		for x in grid[y].length():
 			var ch := grid[y][x]
 			var idx: int
-			if ch == "#":
+			if ch == "#" or ch in ON_WALL:
 				idx = WALL_TOP
 			elif ch in FLOORS:
 				idx = LEGEND[ch][0]

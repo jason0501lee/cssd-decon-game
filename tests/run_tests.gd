@@ -160,5 +160,19 @@ func test_map() -> void:
 			if W.LEGEND[g[n.y][n.x]][1]:
 				seen[n] = true
 				q.append(n)
-	for c in [Vector2i(26, 11), Vector2i(22, 11), Vector2i(10, 3), Vector2i(8, 10), Vector2i(13, 9), Vector2i(22, 12)]:
+	# 著裝櫃前、紅門前、窗口前、工作檯旁、學姊旁、卸裝區、供應室、會議室、走廊看板前、洗手間、辦公室
+	for c in [Vector2i(35, 13), Vector2i(22, 9), Vector2i(10, 3), Vector2i(8, 10), Vector2i(13, 9), Vector2i(33, 13),
+			Vector2i(33, 5), Vector2i(46, 6), Vector2i(26, 9), Vector2i(42, 13), Vector2i(48, 14)]:
 		check(seen.has(c), "從更衣室走得到 %s" % c)
+	# 每個有互動的物件，旁邊至少有一格走得到
+	for y in g.size():
+		for x in g[y].length():
+			var lb2: String = W.LEGEND[g[y][x]][2]
+			# 機房（鎖著）、下半部第二章區域先不檢查
+			if lb2 == "" or g[y][x] in ["d", "Q", "Z", "G", "E", "M", "D", "W", "Y"] or y >= 19 and x <= 20:
+				continue
+			var ok := false
+			for d in W.DIRS.values():
+				if seen.has(Vector2i(x, y) + d):
+					ok = true
+			check(ok, "物件 %s（%d,%d）走得到旁邊" % [g[y][x], x, y])

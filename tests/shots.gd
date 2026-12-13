@@ -37,7 +37,7 @@ func _ready() -> void:
 		_press("interact")
 		await _wait(20)
 	var w = cur
-	w.player_cell = Vector2i(26, 11)
+	w.player_cell = Vector2i(35, 13)
 	w.facing = "up"
 	w.player.position = w._cell_pos(w.player_cell)
 	w._interact()
@@ -63,10 +63,28 @@ func _ready() -> void:
 	w.player.position = w._cell_pos(w.player_cell)
 	await _wait(30)
 	await _shot("4b_world_decon")
-	w.player_cell = Vector2i(28, 13)
+	w.player_cell = Vector2i(36, 14)
 	w.player.position = w._cell_pos(w.player_cell)
 	await _wait(30)
 	await _shot("4c_world_staff")
+	for spot in [[Vector2i(27, 10), "4d_corridor"], [Vector2i(32, 5), "4e_supply_room"], [Vector2i(46, 6), "4f_meeting"], [Vector2i(44, 16), "4g_office_wc"]]:
+		w.player_cell = spot[0]
+		w.player.position = w._cell_pos(w.player_cell)
+		await _wait(30)
+		await _shot(spot[1])
+	# 看板互動
+	w.player_cell = Vector2i(26, 9)
+	w.facing = "up"
+	w.player.position = w._cell_pos(w.player_cell)
+	w._set_frame(0)
+	w._interact()
+	await _wait(40)
+	_press("interact")
+	await _wait(40)
+	await _shot("4h_poster")
+	while Dialogue.active:
+		_press("interact")
+		await _wait(20)
 	# 5. 小遊戲
 	Game.current_tray = Game.roll_tray()
 	Game.day = 3

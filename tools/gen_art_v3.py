@@ -410,7 +410,9 @@ TILES = ["floor", "wall", "window", "worktable", "sink", "washer", "locker", "do
          "floor_clean", "bin_red", "bin_blue", "bin_linen", "cart", "shelf", "plant", "sign",
          "floor_decon", "floor_corridor", "floor_wood", "floor_orange", "floor_blue",
          "shutter", "elevator", "table_green", "deep_sink", "washer_pt", "locker_gray",
-         "handwash", "hamper", "tv_desk", "desk", "fridge", "machine", "door_red", "mop_sink", "cart_door", "pack_shelf", "wall_top"]
+         "handwash", "hamper", "tv_desk", "desk", "fridge", "machine", "door_red", "mop_sink", "cart_door", "pack_shelf", "wall_top",
+         # 辦公區實景（第 38 格起）
+         "iv_pole", "med_device", "walker", "lamp", "corkboard", "bench_white", "water_dispenser", "steel_cabinet", "poster_flow", "poster_quality", "poster_ppe", "poster_safety", "wc_f", "wc_m", "room_sign", "bookcase", "entrance", "meeting_table", "rack_cart", "corkboard2"]
 K = {k: C(v) for k, v in {
     "ink": "1d2430", "st": "a3adb4", "hi": "e3e9ec", "dk": "5f6a72", "dk2": "434c53",
     "tile": "eee6d6", "tile2": "e2d8c4", "beige": "e7dcc6", "beige2": "d6c7aa", "rail": "c79a63", "top": "2b3238",
@@ -519,11 +521,79 @@ def prop48(name):
         for y in (28, 36, 44): d.rectangle([1, y, 14, y + 1], fill=hi)
         d.line([1, 28, 1, 46], fill=dk); d.line([14, 28, 14, 46], fill=dk); d.rectangle([3, 31, 12, 35], fill=K["green"])
         d.point([2, F], fill=K["ink"]); d.point([13, F], fill=K["ink"])
+    # ---------------- 辦公區（依實景照片）
+    elif name == "iv_pole":                    # 點滴架：細桿＋上方掛鉤＋五爪輪腳
+        d.rectangle([7, 6, 8, 44], fill=st); d.line([7, 6, 7, 44], fill=hi)
+        d.line([3, 7, 12, 7], fill=dk); d.point([3, 8], fill=dk); d.point([12, 8], fill=dk)
+        d.line([2, 45, 13, 45], fill=dk); d.point([2, F], fill=K["ink"]); d.point([13, F], fill=K["ink"]); d.point([7, F], fill=K["ink"])
+    elif name == "med_device":                 # 推車上的紅橘色機器，掛黃色牌子
+        d.rectangle([2, 22, 13, 31], fill=C("d9542b")); d.rectangle([3, 23, 12, 26], fill=C("ef7a45"))
+        d.rectangle([4, 27, 9, 29], fill=K["white"]); d.rectangle([10, 32, 13, 37], fill=K["amber"])
+        d.line([7, 32, 7, 44], fill=st); d.line([3, 44, 12, 44], fill=dk); d.point([3, F], fill=K["ink"]); d.point([12, F], fill=K["ink"])
+    elif name == "walker":                     # 助行器
+        d.rectangle([2, 28, 13, 29], fill=st); d.line([2, 28, 2, F], fill=st); d.line([13, 28, 13, F], fill=st)
+        d.line([4, 30, 4, F], fill=dk); d.line([11, 30, 11, F], fill=dk); d.line([2, 38, 13, 38], fill=dk)
+        d.rectangle([1, 27, 3, 28], fill=K["black"]); d.rectangle([12, 27, 14, 28], fill=K["black"])
+    elif name == "lamp":                       # 落地照護燈（雙燈頭）
+        d.line([8, 10, 8, 44], fill=K["white"]); d.line([9, 10, 9, 44], fill=K["whitesh"])
+        d.ellipse([1, 8, 7, 14], fill=K["whitesh"]); d.ellipse([10, 6, 15, 12], fill=K["whitesh"])
+        d.line([3, 45, 13, 45], fill=K["black"]); d.point([3, F], fill=K["ink"]); d.point([13, F], fill=K["ink"])
+    elif name in ("corkboard", "corkboard2"):  # 牆上的軟木公告欄
+        wallface(); d.rectangle([1, 19, 14, 34], fill=C("c79a63")); d.rectangle([1, 19, 14, 34], outline=K["wood"])
+        for x, y in ((3, 21), (8, 22), (4, 27), (10, 28)): d.rectangle([x, y, x + 3, y + 4], fill=K["white"])
+        if name == "corkboard2": d.rectangle([10, 21, 12, 25], fill=K["red"])
+    elif name == "bench_white":                # 白色工作桌（抽屜）＋桌上器械
+        d.rectangle([0, 32, 15, 34], fill=K["white"]); d.rectangle([0, 35, 15, F], fill=K["whitesh"])
+        d.line([7, 35, 7, F], fill=dk); d.rectangle([2, 38, 5, 38], fill=dk); d.rectangle([10, 38, 13, 38], fill=dk)
+        d.rectangle([2, 29, 7, 31], fill=st); d.rectangle([9, 30, 13, 31], fill=dk)
+    elif name == "water_dispenser":            # 飲水機（不鏽鋼、紅色數字面板）
+        d.rectangle([2, 10, 13, F], fill=st); d.line([2, 10, 13, 10], fill=hi); d.rectangle([3, 13, 12, 17], fill=K["black"])
+        d.rectangle([4, 14, 7, 15], fill=K["redhi"]); d.rectangle([4, 24, 11, 30], fill=dk); d.rectangle([5, 31, 10, 32], fill=K["whitesh"])
+    elif name == "steel_cabinet":              # 不鏽鋼櫃
+        d.rectangle([0, 22, 15, F], fill=st); d.line([0, 22, 15, 22], fill=hi); d.line([7, 24, 7, F], fill=dk)
+        d.rectangle([4, 30, 5, 33], fill=hi); d.rectangle([10, 30, 11, 33], fill=hi); d.rectangle([1, 24, 14, 26], fill=dk)
+    elif name in ("poster_flow", "poster_quality", "poster_ppe", "poster_safety"):   # 走廊上的看板
+        wallface()
+        bg = {"poster_flow": C("f3e3f0"), "poster_quality": K["white"], "poster_ppe": K["white"], "poster_safety": C("dfe9f7")}[name]
+        d.rectangle([0, 18, 15, 33], fill=bg); d.rectangle([0, 18, 15, 33], outline=K["dk2"]); d.line([1, 20, 14, 20], fill=K["green"])
+        if name == "poster_flow":
+            for x in (2, 6, 10): d.rectangle([x, 23, x + 2, 31], fill=C("8fb7e3"))
+        elif name == "poster_quality":
+            for x, y in ((2, 22), (7, 22), (11, 22), (2, 27), (7, 27), (11, 27)): d.rectangle([x, y, x + 2, y + 3], fill=K["green"])
+        elif name == "poster_ppe":
+            d.rectangle([6, 22, 9, 31], fill=K["blue"]); d.rectangle([6, 21, 9, 22], fill=C("e8b4c8")); d.rectangle([2, 24, 4, 26], fill=K["greenhi"]); d.rectangle([11, 27, 13, 29], fill=K["greenhi"])
+        else:
+            d.rectangle([2, 22, 13, 31], fill=C("8a7bb5")); d.line([4, 25, 11, 25], fill=K["white"]); d.line([4, 28, 9, 28], fill=K["white"])
+    elif name in ("wc_f", "wc_m"):              # 洗手間門（木門＋霧玻璃＋百葉＋男女標示）
+        wallface(); d.rectangle([1, 17, 14, F], fill=K["ink"]); d.rectangle([2, 18, 13, F], fill=K["door"])
+        d.rectangle([3, 20, 6, 30], fill=C("9fb8c4")); d.rectangle([8, 20, 12, 23], fill=K["white"])
+        d.rectangle([9, 21, 11, 22], fill=K["red"] if name == "wc_f" else K["blue"])
+        for y in (36, 38, 40, 42): d.line([3, y, 12, y], fill=K["wood"])
+        d.point([12, 33], fill=K["amber"])
+    elif name == "room_sign":                  # 門旁的房間名牌
+        wallface(); d.rectangle([2, 23, 13, 29], fill=K["white"]); d.rectangle([2, 23, 13, 29], outline=K["dk2"])
+        d.line([4, 25, 11, 25], fill=K["ink"]); d.rectangle([2, 28, 13, 29], fill=K["amber"])
+    elif name == "bookcase":                   # 會議室：玻璃書櫃
+        d.rectangle([0, 12, 15, F], fill=C("cfc6b0")); d.rectangle([1, 14, 14, 30], fill=C("e9f2f4"))
+        for y in (18, 24): d.line([1, y, 14, y], fill=C("b8ad94"))
+        for x in (3, 6, 10): d.rectangle([x, 15, x + 1, 17], fill=K["blue"]); d.rectangle([x, 21, x + 1, 23], fill=K["red"])
+        d.rectangle([1, 32, 14, 45], fill=C("b8ad94")); d.line([7, 32, 7, 45], fill=C("9c917a"))
+    elif name == "entrance":                   # 員工出入口：雙開木門
+        wallface(); d.rectangle([0, 17, 15, F], fill=K["ink"]); d.rectangle([1, 18, 7, F], fill=K["door"]); d.rectangle([8, 18, 14, F], fill=K["door"])
+        d.rectangle([3, 21, 5, 28], fill=K["waterhi"]); d.rectangle([10, 21, 12, 28], fill=K["waterhi"]); d.point([6, 34], fill=K["amber"]); d.point([9, 34], fill=K["amber"])
+    elif name == "meeting_table":              # 會議桌（淺木色）＋文件
+        d.rectangle([0, 33, 15, 37], fill=C("d9b98c")); d.line([0, 33, 15, 33], fill=C("ecd2a8")); d.rectangle([4, 34, 8, 35], fill=K["white"])
+        legs(38, K["dk2"])
+    elif name == "rack_cart":                  # 不鏽鋼多層架推車
+        for y in (14, 22, 30, 38): d.rectangle([1, y, 14, y + 1], fill=hi); d.line([1, y + 1, 14, y + 1], fill=dk)
+        d.line([1, 12, 1, 45], fill=dk); d.line([14, 12, 14, 45], fill=dk); d.rectangle([3, 16, 12, 20], fill=st)
+        d.point([1, F], fill=K["ink"]); d.point([14, F], fill=K["ink"])
     elif name == "plant":
         d.rectangle([5, 39, 10, F], fill=K["wood"]); d.ellipse([2, 23, 13, 40], fill=K["green"]); d.point([6, 28], fill=K["greenhi"]); d.point([9, 32], fill=K["greenhi"])
     else:
         return im
-    if name not in ("wall", "sign", "door", "door_red", "cart_door", "shutter"):
+    if name not in ("wall", "sign", "door", "door_red", "cart_door", "shutter", "corkboard", "corkboard2", "poster_flow",
+                    "poster_quality", "poster_ppe", "poster_safety", "wc_f", "wc_m", "room_sign", "entrance"):
         im = outline(im, K["ink"])
     return im
 
