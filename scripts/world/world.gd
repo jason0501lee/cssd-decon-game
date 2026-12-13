@@ -21,7 +21,7 @@ const LEGEND := {
 	"D": [33, true, "door"], "d": [7, true, ""], "J": [34, false, "mop_sink"], "G": [35, false, "cart_door"],
 	"A": [36, false, ""], "L": [6, false, "locker"], "H": [13, false, "shelf"], "C": [12, false, "cart"],
 	"r": [9, false, "bin_red"], "b": [10, false, "bin_blue"], "g": [11, false, "bin_linen"],
-	"Q": [7, false, "clean_door"], "Z": [7, false, "machine_door"], "P": [14, false, ""], "!": [15, false, "sign"],
+	"Q": [7, false, "clean_door"], "x": [33, false, "red_door_closed"], "Z": [7, false, "machine_door"], "P": [14, false, ""], "!": [15, false, "sign"],
 	# 辦公區（依實景照片）：走廊看板、醫療器械供應室、會議室、洗手間、洗車機、出入口
 	"1": [46, false, "poster_flow"], "2": [47, false, "poster_quality"], "3": [48, false, "poster_ppe"], "4": [49, false, "poster_safety"],
 	"n": [52, false, "sign_supply"], "N": [54, false, "entrance"], "f": [50, false, "wc"], "v": [51, false, "wc"],

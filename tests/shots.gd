@@ -67,7 +67,7 @@ func _ready() -> void:
 	w.player.position = w._cell_pos(w.player_cell)
 	await _wait(30)
 	await _shot("4c_world_staff")
-	for spot in [[Vector2i(44, 12), "4d_corridor"], [Vector2i(36, 6), "4e_supply_room"], [Vector2i(25, 7), "4e2_supply_back"], [Vector2i(48, 9), "4f_meeting"], [Vector2i(42, 20), "4g_office_wc"], [Vector2i(27, 12), "4h_decon_aisle"]]:
+	for spot in [[Vector2i(44, 12), "4d_corridor"], [Vector2i(36, 6), "4e_supply_room"], [Vector2i(25, 7), "4e2_supply_back"], [Vector2i(48, 9), "4f_meeting"], [Vector2i(42, 20), "4g_office_wc"], [Vector2i(27, 12), "4h_decon_aisle"], [Vector2i(21, 17), "4j_machine_room"]]:
 		w.player_cell = spot[0]
 		w.player.position = w._cell_pos(w.player_cell)
 		await _wait(30)
