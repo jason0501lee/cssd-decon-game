@@ -161,8 +161,9 @@ func test_map() -> void:
 				seen[n] = true
 				q.append(n)
 	# 著裝櫃前、紅門前、窗口前、工作檯旁、學姊旁、卸裝區、供應室、會議室、走廊看板前、洗手間、辦公室
-	for c in [Vector2i(35, 13), Vector2i(22, 9), Vector2i(10, 3), Vector2i(8, 10), Vector2i(13, 9), Vector2i(33, 13),
-			Vector2i(33, 5), Vector2i(46, 6), Vector2i(26, 9), Vector2i(42, 13), Vector2i(48, 14)]:
+	# 著裝櫃前、紅門前、窗口前、工作檯旁、學姊旁、卸裝區、供應室、會議室、走廊看板前、洗手間、辦公室、手工清洗室、供應室裡的小房間
+	for c in [Vector2i(36, 16), Vector2i(34, 15), Vector2i(14, 3), Vector2i(8, 12), Vector2i(13, 9), Vector2i(29, 16),
+			Vector2i(33, 5), Vector2i(48, 9), Vector2i(39, 12), Vector2i(42, 13), Vector2i(48, 17), Vector2i(19, 8), Vector2i(24, 8)]:
 		check(seen.has(c), "從更衣室走得到 %s" % c)
 	# 每個有互動的物件，旁邊至少有一格走得到
 	for y in g.size():

@@ -35,9 +35,9 @@ const ON_WALL := ["1", "2", "3", "4", "n", "N", "f", "v", "c", "j"]
 const DIRS := {"down": Vector2i(0, 1), "left": Vector2i(-1, 0), "right": Vector2i(1, 0), "up": Vector2i(0, -1)}
 const DIR_ROW := {"down": 0, "left": 1, "right": 2, "up": 3}
 
-const START := Vector2i(35, 18)        # 男更衣室
+const START := Vector2i(34, 23)        # 男更衣室
 const SENIOR_CELL := Vector2i(13, 10)  # 工作檯旁
-const NURSE_CELL := Vector2i(10, 1)    # 接收窗口外
+const NURSE_CELL := Vector2i(14, 1)    # 接收窗口外
 
 var grid: Array[String] = []
 var tiles: Texture2D
